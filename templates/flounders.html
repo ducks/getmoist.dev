@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<main id="main" class="editorial-page flounders-page">
+  <div class="wrap">
+    <section class="flounders-intro" aria-labelledby="flounders-heading">
+      <div>
+        <p class="eyebrow">An informal community</p>
+        <h1 id="flounders-heading">Moist<br />Flounders.</h1>
+        <p class="flounders-tagline">{{ page.extra.tagline }}</p>
+        <a class="text-link" href="#becoming-a-flounder">Becoming a Flounder</a>
+      </div>
+      <figure class="flounders-mascot">
+        <img src="/assets/flounders-crest.webp" width="1000" height="1000" alt="A weathered navy and cream boat-club crest: a flounder over crossed oars, framed by fraying rope, seaweed, and a small pennant." />
+        <figcaption>Independent developers. Uncertain heading.</figcaption>
+      </figure>
+    </section>
+    <div class="flounders-body">
+      <aside class="flounders-motto" aria-label="Moist motto">
+        <p>Below market value.<br />Belower sea level.</p>
+        <span>Moist Flounders</span>
+      </aside>
+      <div class="flounders-prose">{{ page.content | safe }}</div>
+    </div>
+  </div>
+</main>
+{% endblock content %}

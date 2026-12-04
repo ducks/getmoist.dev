@@ -55,3 +55,25 @@ Authors and the SIL Open Font License 1.1. The official license is bundled at
 https://github.com/notofonts/latin-greek-cyrillic/blob/main/OFL.txt
 
 No font CDN or other third-party requests are used.
+
+## Moist Flounders
+
+### Boat-club crest
+
+`static/assets/flounders-crest.webp` is the current 1000 × 1000 transparent
+illustration. Created with the built-in image generation tool and optimized as
+WebP with alpha retained. Navy and cream ink, fraying rope, crossed oars and
+seaweed give a humble boat club an exaggerated sense of grandeur.
+
+Prompt: A vintage nautical club emblem on transparent background for Moist
+Flounders, a fancy but slightly trashy boat club with delusions of yacht-club
+grandeur. Thick imperfect braided rope circle with a frayed end, a natural broad
+flat flounder with both tiny eyes on the same side, crossed wooden oars, a tiny
+crooked pennant, seaweed fronds imitating heraldic laurels, and simple water
+ripples. Old members-only coastal club crest screenprinted on a cheap marina
+T-shirt. Tasteful, weatherbeaten, understated absurdity. Hand-inked woodcut with
+bold outlines, restrained hatching and worn ink texture. Warm cream #f8f6f2 and
+navy #17394c, cream fills and exterior contours to read on dark backgrounds.
+Transparent gaps; no background plate, lettering, banner, crown, clothes,
+cartoon expression, gradients, photography or 3D. Elegant at a glance,
+endearingly shabby on closer inspection.

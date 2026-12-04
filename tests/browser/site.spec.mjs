@@ -6,7 +6,7 @@ for (const [name, width, height] of [
   ["tablet", 768, 1024],
   ["desktop", 1440, 1000],
 ]) {
-  for (const slug of ["", "work", "about"]) {
+  for (const slug of ["", "work", "about", "flounders"]) {
     test(`${name} /${slug}: layout, accessibility and keyboard`, async ({
       page,
     }) => {
@@ -83,7 +83,7 @@ test("normal document navigation works without JavaScript, including direct link
 });
 
 for (const width of [390, 1440]) {
-  for (const slug of ["", "work", "about"]) {
+  for (const slug of ["", "work", "about", "flounders"]) {
     test(`blue dark theme ${width} /${slug}`, async ({ page }) => {
       await page.setViewportSize({ width, height: 900 });
       await page.emulateMedia({ colorScheme: "dark", reducedMotion: "reduce" });
