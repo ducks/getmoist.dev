@@ -1,4 +1,4 @@
 +++
-title = "Moist - Stay Hydrated."
+title = "Moist - Fully Immersed."
 template = "index.html"
 +++

@@ -1,50 +1,66 @@
-# Content sources
+# Editorial sources and review policy
 
-Reviewed 2026-11-16. Recheck before changing availability claims.
+Reviewed 2026-12-12. The complete paginated public GitHub API inventory contains
+165 repositories. All 48 included initiatives and their companion repositories
+have reviewed public READMEs. Five additional candidates and Yapper were reviewed
+and deferred/withheld. The inventory records each README's SHA-256 and the API's
+repository URL, default branch, last push, fork/archive flags and license metadata.
+Use `data/repository-inventory.json` for machine-readable evidence and
+`docs/inventory.md` for the complete decision table.
 
-- https://replaybook.dev/ - infrastructure incident practice and agent evaluation;
-  repairs checked after restart/reboot. Public project, no commercial claims here.
-- https://github.com/ducks/murmur and local Murmur README - exploratory model
-  research, small Rust synthetic experiments and an experiment coordinator.
-  This is more precise than describing it as a general agent framework.
-- https://github.com/ducks/beanledger - specialty-coffee production planner.
-  https://beanledger.coffee/ resolves to the live login. Existing application,
-  still being developed; this site makes no general-availability or pricing claim.
-- https://github.com/ducks - verified GitHub profile used for company source links.
-- The proposed Seep/Dank model families and Research page are intentionally
-  omitted until the owner is ready to present them.
-- LittleRack was investigated but deliberately omitted at the owner's request.
+The live getmoist.dev homepage was inspected in a browser before implementation.
+It used a random headline, wave artwork and a flat project catalog. Existing
+source descriptions were rechecked rather than accepted as current facts.
 
-No customers, usage metrics, model performance claims or team size are implied.
+## Material corrections
 
-## Additional public projects reviewed for the editorial pass
+- https://github.com/ducks/arf: current source stores versioned specifications and
+  roadmaps. Reasoning-tracker commands are retired. arf-demo and arf-skill are
+  historical companions, not compatible integrations with the redesign.
+- https://github.com/ducks/lok: explicitly superseded by llm-mux; no ongoing fixes.
+- https://github.com/ducks/llm-tui: superseded by Claux.
+- https://github.com/ducks/nixify: read-only inventory and conservative migration
+  drafts; not a bootable NixOS system or installation tool.
+- https://github.com/ducks/webstead: early development; deferred.
+- https://github.com/ducks/git-agent: central compilation/reconciliation commands
+  remain unimplemented; deferred.
+- https://github.com/ducks/token-manager: Linux CLI spike with account-specific
+  adapter coverage; deferred from the software portfolio.
+- https://github.com/ducks/yapper: a Discourse plugin; company attribution withheld.
 
-- https://github.com/ducks/claux - Rust terminal coding assistant with multiple
-  model providers, tools, permissions and persisted sessions.
-- https://github.com/ducks/tongs - pull-request CLI with JSON output and review
-  operations. Only GitHub has an implemented API adapter; do not imply current
-  GitLab/Gitea support.
-- https://github.com/ducks/pg-bus - transactional PostgreSQL message bus with
-  cursor-based subscriptions and SSE. No throughput or reliability guarantees
-  are copied into the site.
+## Research
 
-Repository visibility and README content checked with GitHub API on 2026-11-16.
+Each research registry entry carries a question, methodology, limitations and a
+source/evidence link. Research platforms supplied in the brief are linked with
+no performance claims:
 
-## Additional catalog entries (2026-11-16)
+- https://return-on-inference.dev/ — public activity comparisons, not a productivity
+  score or causal inference about AI. Source: https://github.com/ducks/roi.
+- https://isitrustyet.com/ — curated migration observations, not a census or proof
+  that AI causes successful ports. Source: https://github.com/ducks/isitrustyet.com.
+- https://highinference.dev/ — provenance/lineage metadata, not benchmark rankings.
+  Source: https://github.com/ducks/highinference.
+- https://github.com/ducks/model-fingerprint — behavioral observations cannot
+  establish hidden model identity or vendor attribution.
+- https://github.com/ducks/murmur — synthetic exploratory experiments; no proven
+  general-purpose architecture. Negative results and limits are part of the source.
+- https://github.com/ducks/agents-of-empires — scenario-bound external-referee
+  evaluation; inspect match records and methodology rather than generalizing ranks.
+- https://github.com/ducks/replaybook and its infrastructure pack — durable repair
+  evaluation; behavior, state preservation and restart/reboot checks matter.
 
-Public repository READMEs inspected:
+## Attribution and maturity
 
-- [ARF](https://github.com/ducks/arf): TOML records of agent-reported reasoning tied to Git.
-- [DateVer](https://github.com/ducks/date-ver): date-based version specification.
-- [JOBL](https://github.com/ducks/JOBL): TOML resume format and validation.
-- [discourse-rs](https://github.com/ducks/discourse-rs): experimental Rust port; no claim of full parity or production readiness.
+The user's company brief supplies the intended attribution of selected independent
+work. README review establishes documented purpose and limitations, not commercial
+availability or a successful independent execution of the projects. No recency
+threshold automatically makes a repository maintained. Active means ongoing usable
+engineering documented by its source; Preview signals incomplete scope; Research
+and Experimental are explicit editorial classifications.
 
-## Additional catalog entries (2026-11-18)
-
-Public repository READMEs inspected using GitHub CLI:
-
-- [Discourse Taper](https://github.com/ducks/discourse-taper): live-music archive built on Discourse, with source importers and review queues.
-- [Glow](https://github.com/ducks/glow): VIA/QMK keyboard RGB control through raw HID; compatibility and device permissions are required.
-- [YAML Janitor](https://github.com/ducks/yaml-janitor): comment-preserving YAML linting and formatting using psych-pure, with CLI and Ruby API.
-
-These are catalog additions, not new homepage features. No adoption or production-readiness claims are inferred from repository traffic.
+API license detections are displayed only when an SPDX identifier is available.
+Null/NOASSERTION is omitted; upstream license files and vendored notices prevail.
+No licenses, source files or notices in external repositories were changed.
+Commons and Squeal are independent general-purpose experiments despite their
+Discourse references; employer-specific projects are withheld. Final ownership
+questions remain for the founder, as documented in the inventory.

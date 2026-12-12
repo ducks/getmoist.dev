@@ -1,17 +1,13 @@
 +++
 title = "Discourse Taper"
-description = "A live-music archive for Discourse, bringing shows, setlists, recordings, and discussion together."
-weight = 110
-
-[taxonomies]
-tags = ["Applications"]
-
+description = "Historical project reference retained for existing links."
+weight = 999
+template = "legacy.html"
 [extra]
+listed = false
 featured = false
-kind = "Discourse plugin"
-status = "Open source"
-repository = "https://github.com/ducks/discourse-taper"
-website = ""
 +++
 
-Shows live as Discourse topics. Importers suggest shows and recordings from setlist.fm, YouTube, and Archive.org, with a review queue for deciding what belongs in the archive. Source integrations require their own configuration.
+This page is retained for existing links. This repository is not part of the current Moist company portfolio. Company ownership of Discourse-related work has not been established.
+
+[View the original repository](https://github.com/ducks/discourse-taper).

@@ -1,0 +1,74 @@
+schema_version = 1
+revision = 3
+unresolved = []
+[project]
+id = "moist-company"
+name = "Moist"
+descriptor = "Independent software, developer infrastructure, and experimental AI."
+audience = "Engineers, researchers, potential customers and collaborators"
+purpose = "Communicate a coherent engineering philosophy through a curated portfolio"
+brief = "docs/evolution-plan.md"
+history = "Evolution of an existing Zola company website"
+preserve = "Droplet wordmark, heavy local typography, maritime blues, existing URLs and Flounders artwork"
+remove = "Random primary tagline, unqualified product claims and undifferentiated repository cards"
+[direction]
+name = "Independent engineering studio"
+idea = "Heavy type, open space, ruled project rows and explicit evidence"
+philosophy = "Independence, transparency, reproducibility, ownership, interoperability, sustainable computing and curiosity"
+emotion = "Technically serious; quietly playful"
+graphic = "Editorial rules, small section numbers, restrained oxidation-colored borders"
+illustration = "Original full-width wave hero with its wavy lower border restored at the user’s request"
+photography = "Not required"
+exclusions = ["Glassmorphism", "Stock photography", "Decorative dashboards", "Unsupported metrics", "Service launch claims"]
+[colors]
+surface = "#071E31"
+ink = "#F0F6FC"
+accent = "#8AC7FF"
+secondary = "#B97250"
+muted = "#B8CBDC"
+[[fonts]]
+id = "moist-display"
+role = "display"
+family = "Moist Sans"
+kind = "local"
+path = "static/assets/fonts/noto-sans-black.woff2"
+license = "Existing Noto Sans Black asset; SIL OFL 1.1"
+license_ref = "static/assets/fonts/OFL.txt; see docs/artwork.md for provenance"
+web_embedding = "permitted"
+redistribution = "permitted"
+weight = 900
+style = "normal"
+tracking = -0.055
+axes = {}
+features = {}
+[[fonts]]
+id = "moist-body"
+role = "body"
+family = "monospace"
+kind = "system"
+license = "Platform-provided; no files copied"
+license_ref = "System font stack"
+web_embedding = "permitted"
+redistribution = "permitted"
+weight = 400
+style = "normal"
+tracking = 0.0
+axes = {}
+features = {}
+[language]
+tagline = "Fully Immersed."
+samples = ["Corroding the status quo.", "Slippery when wet.", "Yesterday’s new compute."]
+[[applications]]
+id = "company-site"
+name = "Company website"
+requirements = ["Five primary destinations", "Dark default and persistent light theme", "No-JS navigation", "Responsive at 320px", "Explicit project maturity and evidence"]
+assets = []
+[approval]
+status = "approved"
+revision = 3
+by = "Site owner"
+note = "User accepted the restored full-width wave hero and authorized release"
+[naming]
+status = "not-checked"
+note = "Existing company identity supplied by the user; no new naming exercise"
+sources = []

@@ -1,9 +1,9 @@
 {% extends "base.html" %}
 {% block content %}
-<main id="main" class="editorial-page"><section class="work-editorial wrap" aria-labelledby="work-heading">
+<main id="main" tabindex="-1" class="editorial-page"><section class="work-editorial wrap" aria-labelledby="work-heading">
 <header class="page-intro"><h1 id="work-heading">The work.</h1>{{ section.content | safe }}{% include "partials/subject-nav.html" %}</header>
 <div class="work-list">
-{% for project in section.pages %}{% include "partials/project.html" %}{% endfor %}
+{% for project in section.pages %}{% if project.extra.listed %}{% include "partials/project.html" %}{% endif %}{% endfor %}
 </div>
 <p class="catalog-more"><a class="text-link" href="https://github.com/ducks?tab=repositories">All repositories on GitHub</a></p>
 </section></main>

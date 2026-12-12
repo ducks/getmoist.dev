@@ -1,17 +1,26 @@
 +++
-title = "pg-bus"
-description = "A PostgreSQL message bus with transactional publishing, resumable subscriptions, and server-sent events."
-weight = 100
-
+title = "PG Bus"
+description = "Transactional messaging on PostgreSQL."
+weight = 16
 [taxonomies]
-tags = ["Infrastructure", "Developer tools"]
-
+tags = ["Developer tools", "Infrastructure"]
 [extra]
 featured = false
-kind = "Rust library"
-status = "Open source"
+listed = true
+category = "Systems and developer infrastructure"
+kind = "Systems and developer infrastructure"
+status = "Active"
 repository = "https://github.com/ducks/pg-bus"
 website = ""
+documentation = ""
+technologies = ["Rust"]
+related_repositories = []
+related_projects = []
+verified_at = "2026-12-12"
+question = ""
+methodology = ""
+limitations = ""
+license = "MIT"
 +++
 
-Messages are published inside the caller’s transaction and subscribers can resume from a cursor. See the repository for operational requirements and limits, including the effect of long-running transactions.
+Publish messages in the caller’s transaction, retain a backlog and resume subscribers from a cursor. Delivery uses server-sent events with a long-poll fallback.

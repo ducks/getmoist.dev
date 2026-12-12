@@ -1,15 +1,32 @@
-# Moist - getmoist.dev
+# Moist — Fully Immersed.
 
-A Zola-generated static website for independent software and experimental AI.
-Home, Work, and About are real HTML documents with normal navigation. Plain semantic
-HTML, responsive CSS and a custom typographic identity. A small progressive-enhancement script manages the theme toggle; no tracking,
-remote fonts, framework, backend or production dependency installation.
+Independent software, developer infrastructure and experimental AI. An evolution
+of the existing Zola site: semantic HTML, local typography, blue light/dark themes
+(dark by default), editorial project rows and a small persistent theme toggle.
+No runtime dependencies, tracking, remote fonts or live GitHub API requests.
 
-The design is led by oversized typography, a blue-forward light/dark palette,
-detailed wave illustrations and compact text-only project cards. A locally hosted Noto Sans Black
-WOFF2 font supplies the headings; body text uses the system monospace stack.
-Artwork provenance, prompts, asset sizes and licensing are in [docs/artwork.md](docs/artwork.md). Project claims and sources are recorded in
-[docs/sources.md](docs/sources.md).
+## Architecture and content
+
+- `/`: company identity and six selected initiatives.
+- `/software/`: agent engineering, systems/developer infrastructure and independent software.
+- `/research/`: questions, methodology, source evidence and limitations.
+- `/labs/`: clearly labeled experiments.
+- `/about/`: philosophy, founder and sustainable-computing interests.
+- `/work/`, `/work/<slug>/`, `/tags/` and `/flounders/`: retained secondary routes.
+
+`data/projects.json` is the editorial source of truth. `scripts/registry.mjs`
+generates committed Zola Markdown in `content/work/`; templates use that catalog
+for homepage features, categories, tags and detail pages. Production builds fail
+on stale generated files. Nothing downloads GitHub metadata during a build.
+`data/repository-inventory.json` records the complete 165-repository public
+snapshot, decisions and reviewed README hashes from 2026-12-12. It is review
+evidence, not an automatic publishing feed, and is not shipped in `dist/`.
+
+See `docs/evolution-plan.md` for the assessment and pre-implementation plan,
+`docs/inventory.md` for every inclusion decision, `docs/sources.md` for source
+and maturity policies, `brand.toml` for visual direction, and
+`docs/validation.md` for verification results. Prior artwork provenance remains
+in `docs/artwork.md`; the company homepage pairs its typography with the original wave artwork.
 
 ## Development
 
@@ -45,7 +62,7 @@ browser or npm packages.
 produces static output in `result/`. These checks complement, rather than replace,
 the npm HTML/accessibility/browser checks. Nixpkgs is pinned in `flake.lock`.
 
-Markdown entries live in `content/`, shared HTML in `templates/`, and assets in `static/`.
+Page copy lives in `content/`, project source in `data/projects.json`, shared HTML in `templates/`, and assets in `static/`.
 Zola generates project detail pages, tag indexes and the sitemap into `dist/`. Browser screenshots are
 written to ignored `artifacts/`, never shipped. Regenerate the committed 1200×630 social preview with
 `node scripts/social.mjs` after installing Chromium. The latter is build-time
@@ -94,7 +111,7 @@ artwork revalidatable. GitHub Pages controls its own cache/compression headers;
 this repository does not pretend to override them via an unsupported headers file.
 The layout uses system fonts, the favicon is vector-native, and there are no
 third-party page requests. No service worker. Local storage holds only the explicit light/dark display preference.
-Without JavaScript, all content and navigation work in the default light theme.
+Without JavaScript, all content and navigation work in the default dark theme.
 
 ## Validation and release limits
 
@@ -105,26 +122,65 @@ keyboard behavior, page navigation, reduced motion, automated WCAG AA checks,
 Automated accessibility tests do not replace human assistive-technology testing.
 Lighthouse 95+ scores are targets; only measured results should be reported.
 
-## Project catalog
+## Editing the registry
 
-Add a Markdown file under `content/work/`, following an existing entry.
-Use title, description and weight for the listing; lower weights appear first.
-The `taxonomies.tags` array generates subject pages automatically. Set
-`extra.featured` to include a project on the homepage. The Work page displays
-all projects using the same card layout.
-Keep `extra.kind`, `extra.status`, `extra.repository` and `extra.website`
-explicit (use an empty website string where unavailable). Markdown body text
-appears on the project's own page. Mark unfinished entries `draft = true`
-in the top-level frontmatter; production builds exclude them and their tags.
+Edit `data/projects.json`, then run:
 
-Do not imply experimental software is commercially available. Record sources in
-`docs/sources.md`. Research models remain unpublished. No RSS feed is generated
-for this catalog. Deployment uses GitHub Actions and GitHub Pages, not Woodpecker.
+```sh
+make registry
+make check
+make test-browser
+make links           # network-dependent external HTTP check
+```
 
-The homepage combines a random first word (Fully, Extremely, Absolutely,
-Thoroughly, Completely, Profoundly) with a second word (Immersed, Drenched,
-Sopping, Saturated, Soaked, Hydrated). Each homepage load, including a refresh, chooses
-a new random pair. Random selection can occasionally repeat a combination.
-There is no tagline storage, timer, tracking, or network request.
-Without JavaScript the headline stays “Stay Hydrated.” Page metadata and the
-social preview always use “Stay Hydrated.”
+`make dev` synchronizes the registry once before starting Zola. After editing the
+registry during a dev session, run `make registry` again; Zola watches generated
+Markdown. Do not hand-edit generated project pages. The three historical pages
+(DateVer and two Discourse references) are hand-written, unlisted exceptions.
+When removing an initiative, preserve its old route deliberately rather than
+leaving a stale generated page. Keep useful tag URLs where practical.
+
+Each entry owns name, slug, short/extended copy, category, status, featured flag,
+repository/website/documentation URLs, related repositories/projects, technologies,
+verified license (or null), review date, and optional research question, method
+and limitations. Array order controls listing order. Only the six selected
+entries are featured. Status is an editorial assessment, not a support contract.
+Technologies currently records the GitHub-reported primary language, not a full
+stack audit. Recheck README scope and license notices before changing claims.
+
+Refresh the inventory through the public API, review the diff and update decisions
+explicitly; do not copy every repository into the registry:
+
+```sh
+gh api --paginate 'users/ducks/repos?per_page=100&type=owner&sort=full_name' --slurp > /tmp/moist-repos-pages.json
+gh api repos/ducks/PROJECT/readme -H 'Accept: application/vnd.github.raw+json'
+```
+
+The link check reads the generated HTML, follows external HTTP redirects and
+writes `artifacts/external-links.json`. It fails on unreachable or non-success
+responses; availability, authentication and rate limiting can affect results.
+It does not verify remote URL fragments or service functionality. Internal URLs,
+fragments, assets and sitemap inclusion are covered by deterministic tests.
+
+## Reusable attribution
+
+`docs/attribution.html` is a dependency-free snippet for independent project
+websites. `templates/partials/attribution.html` supplies the Zola equivalent:
+
+```html
+<a href="https://getmoist.dev/" rel="author">Built by Moist.</a>
+```
+
+Inherit the host site's typography, retain keyboard focus styling and provide
+sufficient contrast. No external project repositories were modified.
+
+## Scope and open questions
+
+Discourse-specific projects (including Yapper) are withheld until company
+ownership is confirmed. Historical URLs explicitly avoid company attribution.
+Lok and llm-tui are superseded; old ARF companions use a retired interface.
+Some initial prototypes are deferred; every decision is in the inventory.
+Future infrastructure concepts remain exploratory, with no service offering.
+Human visual approval, assistive-technology review and deployment remain separate
+from the local automated checks. Do not treat README review as a test of the
+portfolio projects themselves.

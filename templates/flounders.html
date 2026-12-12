@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% block content %}
-<main id="main" class="editorial-page flounders-page">
+<main id="main" tabindex="-1" class="editorial-page flounders-page">
   <div class="wrap">
     <section class="flounders-intro" aria-labelledby="flounders-heading">
       <div>
@@ -19,7 +19,24 @@
         <p>Below market value.<br />Belower sea level.</p>
         <span>Moist Flounders</span>
       </aside>
-      <div class="flounders-prose">{{ page.content | safe }}</div>
+      <div class="flounders-prose">{{ page.content | safe }}
+        <section class="flounder-badge-section" aria-labelledby="badge-heading">
+          <h2 id="badge-heading">Fly the flag.</h2>
+          <p>A small badge for your website or GitHub profile. Membership credentials, such as they are.</p>
+          <a class="flounder-badge-preview" href="{{ page.permalink }}"><img src="/assets/flounder-badge.png" width="240" height="80" alt="Moist Flounder — independent developer, still figuring it out" loading="lazy" /></a>
+          <p><a class="text-link" href="/assets/flounder-badge.png" download>Download badge (PNG)</a></p>
+          <p>Paste this HTML into your website. You can also download the badge and host it yourself.</p>
+          <label for="badge-html">Website HTML</label>
+          <textarea id="badge-html" class="badge-code" rows="5" readonly spellcheck="false">&lt;a href="{{ page.permalink }}"&gt;
+  &lt;img src="{{ get_url(path='assets/flounder-badge.png') }}"
+       alt="Moist Flounder — independent developer, still figuring it out"
+       width="240" height="80"&gt;
+&lt;/a&gt;</textarea>
+          <label for="badge-markdown">GitHub / Markdown</label>
+          <textarea id="badge-markdown" class="badge-code" rows="4" readonly spellcheck="false">[![Moist Flounder — independent developer, still figuring it out]({{ get_url(path='assets/flounder-badge.png') }})]({{ page.permalink }})</textarea>
+          <p>No sign-up. No approval. Still no business plan required.</p>
+        </section>
+      </div>
     </div>
   </div>
 </main>
