@@ -1,3 +1,8 @@
+> Historical artwork record. The 2026-12-12 company evolution retains these assets
+> and the existing Flounders work. Its homepage restores the original full-width wave and wavy lower border;
+> `data/projects.json` is the current editorial source, and Research is a first-class
+> section. Statements below about the previous hero/catalog describe that earlier design.
+
 # Wave art direction
 
 The supplied mockup guides the composition, navy/ivory/electric-blue palette,
@@ -77,3 +82,12 @@ navy #17394c, cream fills and exterior contours to read on dark backgrounds.
 Transparent gaps; no background plate, lettering, banner, crown, clothes,
 cartoon expression, gradients, photography or 3D. Elegant at a glance,
 endearingly shabby on closer inspection.
+
+### Community badge
+
+`static/assets/flounder-badge.svg` is the editable 240 × 80 navy-and-cream badge,
+with the crest embedded so it is self-contained. `flounder-badge.png` is its
+480 × 160 raster export, displayed at 240 × 80 on websites. The PNG works in
+GitHub READMEs and ordinary HTML image tags without external fonts or scripts.
+Regenerate with `node scripts/badge.mjs` using the existing Playwright Chromium
+installation. The committed PNG keeps normal builds independent of a browser.

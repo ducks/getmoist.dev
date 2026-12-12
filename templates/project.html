@@ -1,10 +1,15 @@
 {% extends "base.html" %}
 {% block content %}
-<main id="main" class="editorial-page"><article class="project-page wrap">
-<a class="back-link" href="/work/">All projects</a>
-<header class="page-intro"><h1>{{ page.title }}</h1><p class="project-kind">{{ page.extra.kind }} · {{ page.extra.status }}</p></header>
-<div class="project-prose"><p class="lede">{{ page.description }}</p>{{ page.content | safe }}</div>
+{% set area = "software" %}{% if page.extra.category == "Research" %}{% set area = "research" %}{% elif page.extra.category == "Labs" %}{% set area = "labs" %}{% endif %}
+<main id="main" tabindex="-1" class="editorial-page"><article class="project-page wrap">
+<a class="back-link" href="/{{ area }}/">{{ area | capitalize }} ←</a>
+<header class="page-intro"><p class="eyebrow">{{ page.extra.category }} / {{ page.extra.status }}</p><h1>{{ page.title }}</h1></header>
+<div class="project-prose"><p class="lede">{{ page.description }}</p>{{ page.content | safe }}
+{% if page.extra.question %}<section class="research-method"><h2>The question</h2><p>{{ page.extra.question }}</p><h2>The method</h2><p>{{ page.extra.methodology }}</p><h2>What the evidence can tell us</h2><p>{{ page.extra.limitations }}</p><p>Read the linked source and methodology for recorded observations, findings and their original context.</p></section>{% endif %}</div>
+<div class="project-outlinks">{% if page.extra.website %}<a class="button" href="{{ page.extra.website }}">Visit {{ page.title }} ↗</a>{% endif %}<a class="text-link" href="{{ page.extra.repository }}">Source on GitHub</a>{% if page.extra.documentation %}<a class="text-link" href="{{ page.extra.documentation }}">{% if page.extra.category == "Research" %}Methodology &amp; evidence{% else %}Documentation{% endif %}</a>{% endif %}</div>
+{% if page.extra.related_repositories | length > 0 %}<section class="related"><h2>Within this initiative</h2><p>Companion repositories and project history. Each retains its own license and release lifecycle.</p><ul>{% for repo in page.extra.related_repositories %}<li><a class="text-link" href="{{ repo.url }}">{{ repo.name }} ↗</a></li>{% endfor %}</ul></section>{% endif %}
+{% if page.extra.related_projects | length > 0 %}<section class="related"><h2>Related work</h2><ul>{% for slug in page.extra.related_projects %}{% set related = get_page(path="work/" ~ slug ~ ".md") %}<li><a class="text-link" href="{{ related.path }}">{{ related.title }}</a></li>{% endfor %}</ul></section>{% endif %}
+<dl class="project-facts"><div><dt>Status</dt><dd>{{ page.extra.status }}</dd></div>{% if page.extra.technologies | length > 0 %}<div><dt>Primary language</dt><dd>{{ page.extra.technologies | join(sep=", ") }}</dd></div>{% endif %}{% if page.extra.license %}<div><dt>Repository license</dt><dd>{{ page.extra.license }} <small>(see source notices)</small></dd></div>{% endif %}<div><dt>Editorial review</dt><dd>{{ page.extra.verified_at }}</dd></div></dl>
 {% set project = page %}{% include "partials/tags.html" %}
-<div class="project-outlinks">{% if page.extra.website %}<a class="button" href="{{ page.extra.website }}">Visit {{ page.title }}</a>{% endif %}<a class="text-link" href="{{ page.extra.repository }}">Source on GitHub</a></div>
 </article></main>
 {% endblock content %}

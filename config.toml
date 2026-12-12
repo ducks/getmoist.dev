@@ -1,6 +1,6 @@
 base_url = "https://getmoist.dev"
-title = "Moist - Stay Hydrated."
-description = "Independent software, developer tools, and experimental AI."
+title = "Moist - Fully Immersed."
+description = "Independent software, developer infrastructure, and experimental AI."
 compile_sass = false
 build_search_index = false
 generate_feeds = false

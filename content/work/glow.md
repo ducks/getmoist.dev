@@ -1,17 +1,26 @@
 +++
 title = "Glow"
-description = "Control compatible keyboard lighting from the terminal, or use it to show what your coding agent is doing."
-weight = 120
-
+description = "Give agent activity a physical presence on your desk."
+weight = 43
 [taxonomies]
-tags = ["Developer tools", "AI"]
-
+tags = ["Experiments"]
 [extra]
 featured = false
-kind = "Hardware utility"
-status = "Open source"
+listed = true
+category = "Labs"
+kind = "Labs"
+status = "Experimental"
 repository = "https://github.com/ducks/glow"
 website = ""
+documentation = ""
+technologies = ["Python"]
+related_repositories = []
+related_projects = []
+verified_at = "2026-12-12"
+question = ""
+methodology = ""
+limitations = ""
+license = "MIT"
 +++
 
-Glow sends color commands through a compatible VIA/QMK keyboard’s raw-HID interface. Shell hooks can turn agent activity, builds, or other events into a visible status light. Hardware support and device permissions depend on the keyboard and operating system.
+Drive compatible VIA/QMK keyboard lighting from the host. Hardware and device permissions constrain support.

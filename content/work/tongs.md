@@ -1,17 +1,26 @@
 +++
 title = "Tongs"
-description = "A pull-request CLI with structured JSON output and review-thread operations."
-weight = 90
-
+description = "A pull request CLI designed for agent workflows."
+weight = 15
 [taxonomies]
-tags = ["Developer tools"]
-
+tags = ["AI", "Developer tools"]
 [extra]
 featured = false
-kind = "Pull-request tooling"
-status = "In development"
+listed = true
+category = "Agent engineering"
+kind = "Agent engineering"
+status = "Preview"
 repository = "https://github.com/ducks/tongs"
 website = ""
+documentation = ""
+technologies = ["Go"]
+related_repositories = []
+related_projects = []
+verified_at = "2026-12-12"
+question = ""
+methodology = ""
+limitations = ""
+license = "MIT"
 +++
 
-GitHub is the first supported API provider. The repository has a provider-neutral model, but GitLab and Gitea API adapters are not implemented yet.
+Stable JSON, non-interactive operations and review-thread controls. GitHub is the implemented provider; a provider-neutral design does not mean other forge adapters are available.

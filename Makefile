@@ -21,3 +21,9 @@ format: ## Format source and tooling
 check: lint test build ## Run local source and production checks
 release-prep: check test-browser ## Prepare and verify dist/ without publishing
 	@echo "Static release ready in dist/. Nothing has been published."
+
+.PHONY: registry links
+registry: ## Regenerate project pages from the editorial registry
+	node scripts/registry.mjs
+links: build ## Validate public external links (network required)
+	node scripts/check-links.mjs

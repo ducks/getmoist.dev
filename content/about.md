@@ -1,11 +1,31 @@
 +++
 title = "About"
-description = "Moist is an independent software effort, working on developer tools, practical applications, and experimental AI."
+description = "Moist is an independent software and research company founded by Jake Goldsborough."
 template = "about.html"
 +++
 
-Moist is an independent software effort, working on developer tools, practical applications, and experimental AI.
+Moist is an independent software and research company founded by Jake Goldsborough. Fully Immersed.
 
-The projects start with specific problems. How do you tell whether an agent actually fixed a server? How do you get from a pile of coffee orders to a roast plan? What can a small learning experiment tell you, and what can’t it?
+We build intelligent systems, developer infrastructure, self-hostable software and experimental technology. Different projects, a consistent approach: make the machinery understandable and leave people in control.
 
-Some of that work becomes software people can use. Some stays experimental. We try to make the distinction clear, document what we find, and keep the code open wherever we can.
+## Corroding the status quo.
+
+**Independence and ownership.** Software should leave room to choose your providers, run your own systems and take your data with you.
+
+**Transparency and reproducibility.** Publish the source, explain the assumptions and make behavior something another person can test. Evidence matters more than a convincing demo.
+
+**Interoperability.** Prefer portable formats, explicit interfaces and tools that can participate in someone else’s workflow.
+
+**Engineering curiosity.** An experiment can be valuable without becoming a product. Research should make its questions and limitations visible.
+
+## A recurring material: Rust.
+
+Rust appears throughout the portfolio, from terminal tools to infrastructure experiments. We value explicit boundaries, predictable resource use and tools that can be inspected. A rewrite still has to earn its place through observable behavior and compatibility checks.
+
+## Yesterday’s new compute.
+
+Sustainable computing is a direction we want to explore: extending hardware lifetimes, understanding resource constraints and making useful software run on equipment people already own. This is an interest, not an available infrastructure service.
+
+## The founder, and the company.
+
+Jake’s personal writing and projects live at [jakegoldsborough.com](https://jakegoldsborough.com/). Moist has its own editorial scope. Jake is also employed by Discourse; employer-related work is not attributed to Moist here.

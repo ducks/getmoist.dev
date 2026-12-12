@@ -1,17 +1,26 @@
 +++
 title = "ARF"
-description = "A TOML format and CLI for recording agent reasoning alongside Git commits."
-weight = 50
-
+description = "Versioned specifications and roadmaps for humans and agents."
+weight = 7
 [taxonomies]
 tags = ["AI", "Developer tools", "Specifications"]
-
 [extra]
-featured = true
-kind = "Agent Reasoning Format"
-status = "Open source"
+featured = false
+listed = true
+category = "Agent engineering"
+kind = "Agent engineering"
+status = "Preview"
 repository = "https://github.com/ducks/arf"
 website = ""
+documentation = ""
+technologies = ["Rust"]
+related_repositories = [{ name = "arf-demo", url = "https://github.com/ducks/arf-demo" }, { name = "arf-skill", url = "https://github.com/ducks/arf-skill" }]
+related_projects = []
+verified_at = "2026-12-12"
+question = ""
+methodology = ""
+limitations = ""
+license = ""
 +++
 
-ARF associates records with commits and, optionally, files and line ranges. The CLI can record, browse, and export them. A record captures what an agent reported; it is not proof that its explanation is correct.
+A TOML format and Rust CLI for local plans, evidence references and readiness checks. The current source redesign retires reasoning-record commands; older binaries and the historical demo/skill use a different interface. Structure validation does not prove a plan correct.

@@ -1,3 +1,4 @@
+import { syncRegistry } from "./registry.mjs";
 import {
   readFileSync,
   writeFileSync,
@@ -10,6 +11,7 @@ import { resolve } from "node:path";
 import { createHash } from "node:crypto";
 import { join } from "node:path";
 export function build(output = "dist") {
+  syncRegistry(true);
   rmSync(output, { recursive: true, force: true });
   execFileSync("zola", ["build", "--output-dir", resolve(output), "--force"], {
     stdio: "pipe",

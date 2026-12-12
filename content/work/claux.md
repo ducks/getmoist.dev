@@ -1,17 +1,26 @@
 +++
 title = "Claux"
-description = "A coding assistant written in Rust, with multiple model providers, tools, permission controls, and sessions you can return to."
-weight = 20
-
+description = "A multi-provider terminal agent harness."
+weight = 1
 [taxonomies]
 tags = ["AI", "Developer tools"]
-
 [extra]
 featured = true
-kind = "Terminal coding assistant"
-status = "Open source"
+listed = true
+category = "Agent engineering"
+kind = "Agent engineering"
+status = "Active"
 repository = "https://github.com/ducks/claux"
 website = ""
+documentation = ""
+technologies = ["Rust"]
+related_repositories = [{ name = "llm-tui", url = "https://github.com/ducks/llm-tui" }]
+related_projects = []
+verified_at = "2026-12-12"
+question = ""
+methodology = ""
+limitations = ""
+license = ""
 +++
 
-Claux runs in the terminal. It supports streaming responses, tool execution, persistent sessions, and controls over what tools can do.
+Streaming conversations, scoped permissions, persistent sessions and isolated evaluations, implemented in Rust. Choose the model while keeping control of the tools.

@@ -1,17 +1,13 @@
 +++
 title = "discourse-rs"
-description = "An experimental Rust port of Discourse, aiming to preserve its database schema and JSON API."
-weight = 60
-
-[taxonomies]
-tags = ["Applications", "Developer tools"]
-
+description = "Historical project reference retained for existing links."
+weight = 999
+template = "legacy.html"
 [extra]
-featured = true
-kind = "Community software"
-status = "Experimental"
-repository = "https://github.com/ducks/discourse-rs"
-website = ""
+listed = false
+featured = false
 +++
 
-The port compares implemented endpoints against Discourse responses using parity fixtures. Feature parity is a goal being tested endpoint by endpoint, not a claim of complete compatibility or a drop-in production replacement.
+This page is retained for existing links. This repository is not part of the current Moist company portfolio. Company ownership of Discourse-related work has not been established.
+
+[View the original repository](https://github.com/ducks/discourse-rs).

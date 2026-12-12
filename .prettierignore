@@ -10,3 +10,6 @@ static/assets/*.svg
 templates/
 .zola-dev/
 public/
+
+# Registry-generated TOML frontmatter must match its deterministic renderer.
+content/work/

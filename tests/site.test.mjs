@@ -51,27 +51,38 @@ test("every generated HTML document has a heading, title, working internal links
         );
     }
   }
-  assert.ok(!existsSync(join(out, "research")));
+  assert.ok(existsSync(join(out, "research/index.html")));
   assert.ok(!existsSync(join(out, "content")));
   assert.equal(readFileSync(join(out, "CNAME"), "utf8").trim(), "getmoist.dev");
 });
-test("project pages and tag listings derive from content with conservative statuses", () => {
-  for (const slug of ["arf", "date-ver", "jobl", "discourse-rs"]) {
-    assert.ok(html("work").includes(`/work/${slug}/`));
+test("curated pages, research evidence and legacy URLs", () => {
+  for (const slug of ["software", "research", "labs", "about"]) {
+    assert.ok(html(slug).includes(`aria-current="page"`));
     assert.ok(
-      readFileSync(join(out, "sitemap.xml"), "utf8").includes(`/work/${slug}/`),
+      readFileSync(join(out, "sitemap.xml"), "utf8").includes(`/${slug}/`),
     );
   }
+  assert.equal((html().match(/class="work-entry"/g) || []).length, 6);
+  for (const slug of [
+    "claux",
+    "replaybook",
+    "sdd",
+    "nixify",
+    "beanledger",
+    "roi",
+  ])
+    assert.ok(html().includes(`/work/${slug}/`));
+  for (const slug of ["discourse-rs", "discourse-taper", "date-ver"]) {
+    assert.ok(!html("work").includes(`/work/${slug}/`));
+    assert.ok(html(`work/${slug}`).includes("Historical reference"));
+  }
+  assert.ok(html("work/replaybook").includes("The method"));
+  assert.ok(html("work/arf").includes("retires reasoning-record commands"));
+  assert.ok(html("work/jobl").includes("hosted-resumes.com"));
   assert.ok(html("tags/specifications").includes("/work/arf/"));
-  assert.ok(html("tags/specifications").includes("/work/date-ver/"));
-  assert.ok(html("tags/specifications").includes("/work/jobl/"));
-  assert.ok(!html("tags/specifications").includes("/work/beanledger/"));
-  assert.ok(html("work/discourse-rs").includes("Experimental"));
-  assert.ok(
-    html("work/discourse-rs").includes("not a claim of complete compatibility"),
-  );
-  assert.match(html("work/arf"), /href="https:\/\/github.com\/ducks\/arf"/);
-  assert.match(html("about"), /https:\/\/getmoist.dev\/about\//);
+  assert.ok(!html("tags/specifications").includes("/work/date-ver/"));
+  assert.ok(!html("software").includes("/work/squeal/"));
+  assert.ok(html("labs").includes("/work/squeal/"));
 });
 test("build output is repeatable", () => {
   const first = html();

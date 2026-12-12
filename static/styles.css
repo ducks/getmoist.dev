@@ -831,3 +831,400 @@ p {
     font-size: 21px;
   }
 }
+
+.flounder-badge-preview {
+  display: inline-block;
+  max-width: 100%;
+  margin-bottom: 16px;
+}
+.flounder-badge-preview img {
+  display: block;
+  height: auto;
+}
+.flounder-badge-section label {
+  display: block;
+  color: var(--ink);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.badge-code {
+  display: block;
+  width: 100%;
+  min-height: 140px;
+  resize: vertical;
+  padding: 14px;
+  margin-bottom: 24px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 14px/1.6 var(--mono);
+  overflow-wrap: anywhere;
+}
+.badge-code:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+
+/* Company editorial system. Existing Flounders styling remains above. */
+html {
+  scroll-behavior: auto;
+}
+.header {
+  border-bottom: 1px solid var(--line);
+}
+.header nav {
+  gap: 30px;
+}
+.header nav a {
+  padding-block: 12px;
+}
+.header nav a[aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: 8px;
+}
+.index-mark {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+.selected-work {
+  padding-block: 84px 60px;
+}
+.section-heading {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  column-gap: 10%;
+  align-items: end;
+}
+.section-heading .eyebrow {
+  grid-column: 1 / -1;
+}
+.section-heading h2,
+.directions > h2,
+.landscape h2 {
+  font-size: clamp(30px, 3.5vw, 48px);
+  margin-bottom: 30px;
+}
+.section-heading > p:last-child {
+  max-width: 440px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.8;
+  margin-bottom: 30px;
+}
+.work-list {
+  display: block;
+  border-top: 1px solid var(--line);
+}
+.work-entry {
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
+}
+.project-body {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 10%;
+  padding: 28px 0;
+}
+.project-meta {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.7;
+  text-transform: uppercase;
+  letter-spacing: 0.035em;
+  margin-bottom: 10px;
+}
+.project-title h2,
+.project-title h3 {
+  font-size: clamp(24px, 2.5vw, 34px);
+  margin: 0;
+}
+.project-title a:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.project-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  justify-content: center;
+}
+.project-description {
+  font-size: 14px;
+  line-height: 1.7;
+  max-width: 610px;
+  color: var(--muted);
+}
+.project-links {
+  font-size: 12px;
+  margin: 0;
+  padding: 0;
+  gap: 25px;
+}
+.project-links a:first-child {
+  color: var(--blue);
+}
+.directions {
+  padding-block: 24px 90px;
+}
+.direction-row {
+  display: grid;
+  grid-template-columns: 35px 1fr 1.4fr 24px;
+  gap: 30px;
+  align-items: center;
+  padding-block: 28px;
+  border-bottom: 1px solid var(--line);
+}
+.direction-row:first-of-type {
+  border-top: 1px solid var(--line);
+}
+.direction-row h3 {
+  font-size: 32px;
+  margin: 0;
+}
+.direction-row p {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.7;
+  margin: 0;
+  max-width: 520px;
+}
+.direction-row > span:last-child {
+  font-size: 26px;
+  color: var(--blue);
+}
+.philosophy-band {
+  background: var(--ice);
+  padding-block: 65px;
+}
+.philosophy-band > .wrap {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 0 10%;
+}
+.philosophy-band .eyebrow {
+  grid-column: 1 / -1;
+}
+.philosophy-band h2 {
+  font-size: clamp(36px, 4vw, 56px);
+}
+.philosophy-band p:not(.eyebrow) {
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--muted);
+}
+.site-footer {
+  margin-top: 0;
+}
+.catalog-intro {
+  padding-block: 24px;
+}
+.catalog-intro h1 {
+  max-width: 970px;
+  font-size: clamp(48px, 6.5vw, 88px);
+}
+.catalog-prose {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6%;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.8;
+}
+.catalog-prose p {
+  max-width: 600px;
+}
+.section-nav {
+  display: flex;
+  gap: 20px 28px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  padding-bottom: 40px;
+}
+.section-nav a {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+  padding-block: 6px;
+}
+.category-heading {
+  display: flex;
+  align-items: baseline;
+  gap: 22px;
+  margin-bottom: 25px;
+}
+.category-heading h2 {
+  font-size: clamp(27px, 3.5vw, 42px);
+  margin: 0;
+}
+.catalog-group {
+  margin-bottom: 70px;
+}
+.landscape {
+  border-left: 2px solid #b97250;
+  padding: 0 0 15px 28px;
+  margin-block: 80px 30px;
+}
+.landscape > p:not(.eyebrow) {
+  max-width: 700px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+.landscape dl {
+  max-width: 900px;
+}
+.landscape dl > div {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  border-bottom: 1px solid var(--line);
+  padding-block: 16px;
+  font-size: 14px;
+  line-height: 1.7;
+  gap: 24px;
+}
+.landscape dt {
+  color: var(--muted);
+}
+.landscape dd {
+  margin: 0;
+}
+.landscape a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.landscape small {
+  display: block;
+  color: var(--muted);
+}
+.labs-page .catalog-intro {
+  border-bottom: 2px solid #b97250;
+}
+.labs-page .catalog-intro h1 {
+  color: var(--blue);
+}
+.labs-page .work-entry:nth-child(3n + 1) .project-title {
+  font-style: italic;
+}
+.about-prose h2,
+.project-prose h2,
+.related h2 {
+  font-size: 28px;
+  margin-top: 40px;
+}
+.about-prose a,
+.project-prose a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.project-page h1 {
+  overflow-wrap: anywhere;
+}
+.project-facts {
+  padding-block: 30px;
+  margin-top: 45px;
+  border-top: 1px solid var(--line);
+}
+.project-facts > div {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  font-size: 12px;
+  line-height: 1.8;
+  padding-block: 6px;
+  gap: 24px;
+}
+.project-facts dt {
+  color: var(--muted);
+}
+.project-facts dd {
+  margin: 0;
+}
+.related p {
+  color: var(--muted);
+  line-height: 1.7;
+  font-size: 14px;
+}
+.related ul {
+  padding-left: 20px;
+}
+.related li {
+  margin-block: 10px;
+}
+@media (max-width: 900px) {
+  .header nav {
+    gap: 20px;
+  }
+}
+@media (max-width: 760px) {
+  .header nav {
+    gap: 25px;
+  }
+  .selected-work {
+    padding-block: 50px 36px;
+  }
+  .section-heading,
+  .project-body,
+  .philosophy-band > .wrap,
+  .catalog-prose {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .section-heading h2 {
+    margin-bottom: 20px;
+  }
+  .project-body {
+    padding: 25px 0;
+    gap: 16px;
+  }
+  .project-meta {
+    font-size: 9px;
+  }
+  .project-title h2,
+  .project-title h3 {
+    font-size: 28px;
+  }
+  .direction-row {
+    grid-template-columns: 22px 1fr 24px;
+    gap: 15px;
+  }
+  .direction-row h3 {
+    font-size: 28px;
+  }
+  .direction-row p {
+    grid-column: 2;
+    font-size: 13px;
+  }
+  .direction-row > span:last-child {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .directions {
+    padding-bottom: 50px;
+  }
+  .philosophy-band {
+    padding-block: 42px;
+  }
+  .catalog-intro {
+    padding-top: 12px;
+  }
+  .catalog-intro h1 {
+    font-size: 48px;
+  }
+  .catalog-prose {
+    font-size: 14px;
+  }
+  .landscape {
+    margin-top: 50px;
+    padding-left: 18px;
+  }
+  .landscape dl > div {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+  .project-facts > div {
+    grid-template-columns: 1fr;
+    gap: 0;
+    margin-bottom: 12px;
+  }
+}

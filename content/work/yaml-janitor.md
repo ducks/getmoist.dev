@@ -1,17 +1,26 @@
 +++
 title = "YAML Janitor"
-description = "A YAML linter and formatter that preserves comments while cleaning up configuration files."
-weight = 130
-
+description = "Format YAML while preserving its comments."
+weight = 21
 [taxonomies]
-tags = ["Developer tools"]
-
+tags = ["Developer tools", "Infrastructure"]
 [extra]
 featured = false
-kind = "Ruby tool"
-status = "Open source"
+listed = true
+category = "Systems and developer infrastructure"
+kind = "Systems and developer infrastructure"
+status = "Active"
 repository = "https://github.com/ducks/yaml-janitor"
 website = ""
+documentation = ""
+technologies = ["Ruby"]
+related_repositories = []
+related_projects = []
+verified_at = "2026-12-12"
+question = ""
+methodology = ""
+limitations = ""
+license = "MIT"
 +++
 
-Built on psych-pure, YAML Janitor can check formatting, show a diff, or format files in place. It provides a command-line interface and a Ruby API.
+A Ruby linter and formatter built on psych-pure. Consult the documented inline-comment limitations before applying changes.

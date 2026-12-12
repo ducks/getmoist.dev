@@ -1,17 +1,26 @@
 +++
 title = "Murmur"
-description = "Small experiments in learning and memory, with tools to run them and compare results."
-weight = 40
-
+description = "Autonomous model research and synthetic experiments."
+weight = 35
 [taxonomies]
-tags = ["AI", "Research"]
-
+tags = ["Research"]
 [extra]
-featured = true
-kind = "Model research"
-status = "Experimental"
+featured = false
+listed = true
+category = "Research"
+kind = "Research"
+status = "Research"
 repository = "https://github.com/ducks/murmur"
 website = ""
+documentation = "https://github.com/ducks/murmur/blob/main/RESEARCH.md"
+technologies = ["Rust"]
+related_repositories = []
+related_projects = []
+verified_at = "2026-12-12"
+question = "How can alternative learning systems be tested in small, reproducible experiments?"
+methodology = "Use narrow synthetic tasks, seeded experiments, paired replay and recorded negative results."
+limitations = "No competitive or novel general-purpose architecture has been demonstrated. Agent reviews remain fallible."
+license = ""
 +++
 
-The work uses narrow synthetic tasks. It has not demonstrated a competitive general-purpose architecture. The repository records experiments, observations, and limitations.
+Small experiments in sequence memory and graph dynamics, with a coordinator for bounded milestones and evidence review.

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<main id="main" tabindex="-1" class="editorial-page {% if page.extra.area == 'Labs' %}labs-page{% endif %}"><div class="wrap">
+<header class="page-intro catalog-intro"><p class="eyebrow">{{ page.extra.kicker }}</p><h1>{{ page.extra.headline }}</h1><div class="catalog-prose">{{ page.content | safe }}</div></header>
+{% set catalog = get_section(path="work/_index.md") %}
+{% if page.extra.area == "Software" %}
+<nav class="section-nav" aria-label="Software categories"><a href="#agent-engineering">Agent engineering</a><a href="#systems-and-developer-infrastructure">Systems &amp; infrastructure</a><a href="#independent-software">Independent software</a><a href="#agent-landscape">How the work relates</a></nav>
+{% for category in ["Agent engineering", "Systems and developer infrastructure", "Independent software"] %}
+<section class="catalog-group" aria-labelledby="{{ category | slugify }}"><div class="category-heading"><span class="index-mark">0{{ loop.index }}</span><h2 id="{{ category | slugify }}">{{ category }}</h2></div><div class="work-list">{% set home_cards = true %}{% for project in catalog.pages %}{% if project.extra.listed and project.extra.category == category %}{% include "partials/project.html" %}{% endif %}{% endfor %}</div></section>
+{% endfor %}
+<section class="landscape" aria-labelledby="agent-landscape"><p class="eyebrow">A shared set of questions</p><h2 id="agent-landscape">The agent engineering landscape.</h2><p>These are conceptual roles across separate projects, not a claim of an integrated stack.</p><dl>
+<div><dt>Capabilities</dt><dd><a href="/work/sdd/">SDD</a> / <a href="/work/skillz/">Skillz</a></dd></div><div><dt>Execution</dt><dd><a href="/work/claux/">Claux</a></dd></div><div><dt>Orchestration</dt><dd><a href="/work/llm-mux/">llm-mux</a> <small>(successor to Lok)</small></dd></div><div><dt>Context &amp; memory</dt><dd><a href="/work/raft/">Raft</a> / <a href="/work/hindsight/">Hindsight</a></dd></div><div><dt>Plans &amp; evidence</dt><dd><a href="/work/arf/">ARF</a> <small>(redesigned from reasoning traceability)</small></dd></div><div><dt>Evaluation</dt><dd><a href="/work/replaybook/">Replaybook</a></dd></div><div><dt>Empirical investigation</dt><dd><a href="/work/roi/">Return on Inference</a></dd></div></dl></section>
+{% else %}
+<div class="work-list">{% for project in catalog.pages %}{% if project.extra.listed and project.extra.category == page.extra.area %}{% include "partials/project.html" %}{% endif %}{% endfor %}</div>
+{% endif %}
+</div></main>
+{% endblock content %}
