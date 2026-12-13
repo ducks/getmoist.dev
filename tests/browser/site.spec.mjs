@@ -19,6 +19,11 @@ for (const width of [320, 390, 768, 1440]) {
       });
       await page.goto(slug ? `/${slug}/` : "/");
       await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
+      await expect(
+        page
+          .getByRole("navigation", { name: "Main navigation" })
+          .getByRole("link", { name: "Flounders", exact: true }),
+      ).toHaveAttribute("href", "/flounders/");
       await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
       expect(
         await page.evaluate(
@@ -38,7 +43,7 @@ for (const width of [320, 390, 768, 1440]) {
             .analyze()
         ).violations,
       ).toEqual([]);
-      if (slug && slug !== "flounders")
+      if (slug)
         await expect(
           page
             .getByRole("navigation", { name: "Main navigation" })

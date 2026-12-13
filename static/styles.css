@@ -1158,7 +1158,7 @@ html {
 }
 @media (max-width: 760px) {
   .header nav {
-    gap: 25px;
+    gap: 14px;
   }
   .selected-work {
     padding-block: 50px 36px;
@@ -1226,5 +1226,12 @@ html {
     grid-template-columns: 1fr;
     gap: 0;
     margin-bottom: 12px;
+  }
+}
+
+@media (max-width: 360px) {
+  .header nav {
+    gap: 8px;
+    font-size: 12px;
   }
 }
