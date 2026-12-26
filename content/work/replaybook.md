@@ -1,6 +1,8 @@
 +++
 title = "Replaybook"
 description = "Do infrastructure-agent repairs survive a restart?"
+path = "software/replaybook"
+aliases = ["work/replaybook/"]
 weight = 2
 [taxonomies]
 tags = ["Research"]

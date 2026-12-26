@@ -1,6 +1,8 @@
 +++
 title = "CLI Anything"
 description = "Generate standalone Rust CLI workspaces."
+path = "software/cli-anything"
+aliases = ["work/cli-anything/"]
 weight = 17
 [taxonomies]
 tags = ["Developer tools", "Infrastructure"]

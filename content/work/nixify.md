@@ -1,6 +1,8 @@
 +++
 title = "Nixify"
 description = "Read-only Linux-to-NixOS migration tooling."
+path = "software/nixify"
+aliases = ["work/nixify/"]
 weight = 4
 [taxonomies]
 tags = ["Developer tools", "Infrastructure"]

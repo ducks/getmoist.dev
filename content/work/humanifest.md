@@ -1,6 +1,8 @@
 +++
 title = "Humanifest"
 description = "A portable declaration of how you work."
+path = "software/humanifest"
+aliases = ["work/humanifest/"]
 weight = 12
 [taxonomies]
 tags = ["AI", "Developer tools", "Specifications"]

@@ -1,6 +1,8 @@
 +++
 title = "Hindsight"
 description = "Incident knowledge that can inform the next investigation."
+path = "software/hindsight"
+aliases = ["work/hindsight/"]
 weight = 10
 [taxonomies]
 tags = ["AI", "Developer tools"]

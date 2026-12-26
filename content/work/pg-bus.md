@@ -1,6 +1,8 @@
 +++
 title = "PG Bus"
 description = "Transactional messaging on PostgreSQL."
+path = "software/pg-bus"
+aliases = ["work/pg-bus/"]
 weight = 16
 [taxonomies]
 tags = ["Developer tools", "Infrastructure"]

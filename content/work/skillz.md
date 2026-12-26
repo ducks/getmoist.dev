@@ -1,6 +1,8 @@
 +++
 title = "Skillz"
 description = "Install and manage portable agent skills."
+path = "software/skillz"
+aliases = ["work/skillz/"]
 weight = 8
 [taxonomies]
 tags = ["AI", "Developer tools"]

@@ -1,6 +1,8 @@
 +++
 title = "YAML Janitor"
 description = "Format YAML while preserving its comments."
+path = "software/yaml-janitor"
+aliases = ["work/yaml-janitor/"]
 weight = 21
 [taxonomies]
 tags = ["Developer tools", "Infrastructure"]

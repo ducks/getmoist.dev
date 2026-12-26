@@ -1,6 +1,8 @@
 +++
 title = "Vim Navigator RS"
 description = "Modal editing and navigation for Ratatui."
+path = "software/vim-navigator-rs"
+aliases = ["work/vim-navigator-rs/"]
 weight = 20
 [taxonomies]
 tags = ["Developer tools", "Infrastructure"]

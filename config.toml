@@ -6,3 +6,25 @@ build_search_index = false
 generate_feeds = false
 minify_html = false
 taxonomies = [{ name = "tags", feed = false }]
+
+[[extra.divisions]]
+name = "Software"
+url = "/software/"
+image = "software.webp"
+width = 384
+caption = "Tools you can own."
+
+[[extra.divisions]]
+name = "Research"
+title = "Moist Research"
+url = "https://research.getmoist.dev/"
+image = "research.webp"
+width = 386
+caption = "How hard can it be?"
+
+[[extra.divisions]]
+name = "Scrapyard"
+url = "https://scrapyard.getmoist.dev/"
+image = "scrapyard.webp"
+width = 392
+caption = "Yesterday’s new compute."

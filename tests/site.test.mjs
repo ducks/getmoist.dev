@@ -12,6 +12,7 @@ import {
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { execFileSync } from "node:child_process";
+import { projects } from "../scripts/registry.mjs";
 import { build } from "../scripts/build.mjs";
 const out = mkdtempSync(join(tmpdir(), "moist-zola-"));
 before(() => build(out));
@@ -27,6 +28,16 @@ test("every generated HTML document has a heading, title, working internal links
   const titles = new Set();
   for (const file of files(out).filter((f) => f.endsWith(".html"))) {
     const text = readFileSync(file, "utf8");
+    if (text.includes("<title>Redirect</title>")) {
+      const target = text.match(/<a href="([^"]+)"/)[1];
+      assert.ok(
+        target.startsWith("/software/") &&
+          existsSync(join(out, target, "index.html")),
+        file,
+      );
+      assert.ok(text.includes(`url=${target}"`), file);
+      continue;
+    }
     assert.equal((text.match(/<h1\b/g) || []).length, 1, file);
     const title = text.match(/<title>(.*?)<\/title>/s)[1];
     assert.ok(!titles.has(title), title);
@@ -62,27 +73,41 @@ test("curated pages, research evidence and legacy URLs", () => {
       readFileSync(join(out, "sitemap.xml"), "utf8").includes(`/${slug}/`),
     );
   }
-  assert.equal((html().match(/class="work-entry"/g) || []).length, 6);
-  for (const slug of [
-    "claux",
-    "replaybook",
-    "sdd",
-    "nixify",
-    "beanledger",
-    "roi",
-  ])
-    assert.ok(html().includes(`/work/${slug}/`));
+  assert.deepEqual(
+    [...html().matchAll(/class="work-row" href="([^"]+)"/g)].map((m) => m[1]),
+    [
+      "/software/claux/",
+      "https://research.getmoist.dev/research/zoned/",
+      "https://github.com/ducks/hatchery",
+    ],
+  );
+  const index = html("software/projects");
+  assert.ok(html("work").includes('href="/software/projects/"'));
+  for (const { slug } of projects) {
+    const url = `/software/${slug}/`;
+    assert.ok(index.includes(`href="${url}"`), slug);
+    assert.ok(html(`work/${slug}`).includes(`href="${url}"`), slug);
+    const detail = html(`software/${slug}`);
+    assert.ok(
+      detail.includes('href="/software/" aria-current="location"'),
+      slug,
+    );
+    assert.ok(
+      detail.includes(`rel="canonical" href="https://getmoist.dev${url}"`),
+      slug,
+    );
+  }
   for (const slug of ["discourse-rs", "discourse-taper", "date-ver"]) {
-    assert.ok(!html("work").includes(`/work/${slug}/`));
+    assert.ok(!index.includes(`/work/${slug}/`));
     assert.ok(html(`work/${slug}`).includes("Historical reference"));
   }
-  assert.ok(html("work/replaybook").includes("The method"));
-  assert.ok(html("work/arf").includes("retires reasoning-record commands"));
-  assert.ok(html("work/jobl").includes("hosted-resumes.com"));
-  assert.ok(html("tags/specifications").includes("/work/arf/"));
+  assert.ok(html("software/replaybook").includes("The method"));
+  assert.ok(html("software/arf").includes("retires reasoning-record commands"));
+  assert.ok(html("software/jobl").includes("hosted-resumes.com"));
+  assert.ok(html("tags/specifications").includes("/software/arf/"));
   assert.ok(!html("tags/specifications").includes("/work/date-ver/"));
-  assert.ok(!html("software").includes("/work/squeal/"));
-  assert.ok(html("labs").includes("/work/squeal/"));
+  assert.ok(!html("software").includes("/software/squeal/"));
+  assert.ok(html("labs").includes("/software/squeal/"));
 });
 test("build output is repeatable", () => {
   const first = html();

@@ -1,6 +1,8 @@
 +++
 title = "Shadow Tower"
 description = "An airport simulation with model-driven controllers."
+path = "software/shadow-tower"
+aliases = ["work/shadow-tower/"]
 weight = 38
 [taxonomies]
 tags = ["Experiments"]

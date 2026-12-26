@@ -1,6 +1,8 @@
 +++
 title = "Return on Inference"
 description = "An empirical look at AI-assisted engineering productivity."
+path = "software/roi"
+aliases = ["work/roi/"]
 weight = 6
 [taxonomies]
 tags = ["Research"]

@@ -1,6 +1,8 @@
 +++
 title = "isitreal.estate"
 description = "Compare property listings with what visitors found."
+path = "software/isitreal.estate"
+aliases = ["work/isitreal.estate/"]
 weight = 47
 [taxonomies]
 tags = ["Experiments"]

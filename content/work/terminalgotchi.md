@@ -1,6 +1,8 @@
 +++
 title = "Terminalgotchi"
 description = "A terminal companion that grows with your work."
+path = "software/terminalgotchi"
+aliases = ["work/terminalgotchi/"]
 weight = 46
 [taxonomies]
 tags = ["Experiments"]

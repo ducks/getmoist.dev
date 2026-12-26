@@ -1,6 +1,8 @@
 +++
 title = "High Inference"
 description = "An open-weight model field guide."
+path = "software/high-inference"
+aliases = ["work/high-inference/"]
 weight = 33
 [taxonomies]
 tags = ["Research"]

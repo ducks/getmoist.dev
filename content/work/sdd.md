@@ -1,6 +1,8 @@
 +++
 title = "SDD"
 description = "Portable engineering skills with executable verification."
+path = "software/sdd"
+aliases = ["work/sdd/"]
 weight = 3
 [taxonomies]
 tags = ["AI", "Developer tools"]

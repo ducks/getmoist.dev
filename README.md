@@ -1,22 +1,25 @@
 # Moist — Fully Immersed.
 
-Independent software, developer infrastructure and experimental AI. An evolution
-of the existing Zola site: semantic HTML, local typography, blue light/dark themes
-(dark by default), editorial project rows and a small persistent theme toggle.
+Independent software, experimental AI, and secondhand supercomputing. Based in Portland, Oregon.
+
+Zola serves semantic HTML with local typography, dark and light themes
+(dark by default), editorial project rows and a persistent theme toggle.
 No runtime dependencies, tracking, remote fonts or live GitHub API requests.
 
 ## Architecture and content
 
-- `/`: company identity and six selected initiatives.
+- `/`: company identity, three divisions and three selected projects.
 - `/software/`: agent engineering, systems/developer infrastructure and independent software.
 - `/research/`: questions, methodology, source evidence and limitations.
 - `/labs/`: clearly labeled experiments.
 - `/about/`: philosophy, founder and sustainable-computing interests.
-- `/work/`, `/work/<slug>/`, `/tags/` and `/flounders/`: retained secondary routes.
+- /software/projects/ lists every published project. Detail pages use /software/<slug>/.
+- /work/ and the old project URLs redirect to the new addresses. Historical references,
+  /tags/ and /flounders/ keep their original URLs.
 
 `data/projects.json` is the editorial source of truth. `scripts/registry.mjs`
 generates committed Zola Markdown in `content/work/`; templates use that catalog
-for homepage features, categories, tags and detail pages. Production builds fail
+for local homepage selections, categories, tags and detail pages. Production builds fail
 on stale generated files. Nothing downloads GitHub metadata during a build.
 `data/repository-inventory.json` records the complete 165-repository public
 snapshot, decisions and reviewed README hashes from 2026-12-12. It is review
@@ -26,7 +29,7 @@ See `docs/evolution-plan.md` for the assessment and pre-implementation plan,
 `docs/inventory.md` for every inclusion decision, `docs/sources.md` for source
 and maturity policies, `brand.toml` for visual direction, and
 `docs/validation.md` for verification results. Prior artwork provenance remains
-in `docs/artwork.md`; the company homepage pairs its typography with the original wave artwork.
+in `docs/artwork.md`; the homepage uses the five WebP exports supplied in Moist-Homepage-Assets.zip.
 
 ## Development
 
@@ -143,8 +146,10 @@ leaving a stale generated page. Keep useful tag URLs where practical.
 Each entry owns name, slug, short/extended copy, category, status, featured flag,
 repository/website/documentation URLs, related repositories/projects, technologies,
 verified license (or null), review date, and optional research question, method
-and limitations. Array order controls listing order. Only the six selected
-entries are featured. Status is an editorial assessment, not a support contract.
+and limitations. Array order controls listing order. The homepage uses the ordered IDs in content/_index.md independently of the
+registry featured flag. Local IDs resolve to generated project pages. External
+selections supply a title, description and destination in the same front matter.
+Edit config.toml to update the shared division links and illustrations.
 Technologies currently records the GitHub-reported primary language, not a full
 stack audit. Recheck README scope and license notices before changing claims.
 

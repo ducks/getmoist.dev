@@ -26,13 +26,21 @@ export function build(output = "dist") {
     for (const item of readdirSync(directory, { withFileTypes: true })) {
       const path = join(directory, item.name);
       if (item.isDirectory()) rewrite(path);
-      else if (item.name.endsWith(".html"))
+      else if (item.name.endsWith(".html")) {
+        let html = readFileSync(path, "utf8");
+        // Keep Zola aliases on the preview origin and match the site's void-tag style.
+        if (html.includes("<title>Redirect</title>")) {
+          html = html
+            .replace(/https:\/\/[^/]+(?=\/software\/)/g, "")
+            .replace(/<meta ([^>]+?)(?<!\/)>/g, "<meta $1 />");
+        }
         writeFileSync(
           path,
-          readFileSync(path, "utf8")
+          html
             .replaceAll("/styles.css", `/${name}`)
             .replaceAll("/theme.js", `/${scriptName}`),
         );
+      }
     }
   }
   rewrite(output);

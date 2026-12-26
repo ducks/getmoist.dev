@@ -1,6 +1,8 @@
 +++
 title = "Portable resumes"
 description = "One structured resume, multiple ways to publish."
+path = "software/jobl"
+aliases = ["work/jobl/"]
 weight = 27
 [taxonomies]
 tags = ["Applications", "Specifications"]

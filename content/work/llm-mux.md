@@ -1,6 +1,8 @@
 +++
 title = "llm-mux"
 description = "Declarative workflows across model backends."
+path = "software/llm-mux"
+aliases = ["work/llm-mux/"]
 weight = 11
 [taxonomies]
 tags = ["AI", "Developer tools"]

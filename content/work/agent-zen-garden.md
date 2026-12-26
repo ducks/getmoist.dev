@@ -1,6 +1,8 @@
 +++
 title = "Agent Zen Garden"
 description = "A design sandbox for browser agents."
+path = "software/agent-zen-garden"
+aliases = ["work/agent-zen-garden/"]
 weight = 39
 [taxonomies]
 tags = ["Experiments"]

@@ -1,6 +1,8 @@
 +++
 title = "Schrödinger’s Life"
 description = "A collective creature sustained by observation."
+path = "software/schrodingers-life"
+aliases = ["work/schrodingers-life/"]
 weight = 42
 [taxonomies]
 tags = ["Experiments"]

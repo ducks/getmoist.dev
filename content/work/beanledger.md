@@ -1,6 +1,8 @@
 +++
 title = "BeanLedger"
 description = "Production planning for specialty coffee roasters."
+path = "software/beanledger"
+aliases = ["work/beanledger/"]
 weight = 5
 [taxonomies]
 tags = ["Applications"]

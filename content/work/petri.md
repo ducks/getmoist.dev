@@ -1,6 +1,8 @@
 +++
 title = "Petri"
 description = "Artificial life inside an automation platform."
+path = "software/petri"
+aliases = ["work/petri/"]
 weight = 41
 [taxonomies]
 tags = ["Experiments"]

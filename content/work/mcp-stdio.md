@@ -1,6 +1,8 @@
 +++
 title = "MCP-stdio"
 description = "Small synchronous MCP servers over standard input and output."
+path = "software/mcp-stdio"
+aliases = ["work/mcp-stdio/"]
 weight = 14
 [taxonomies]
 tags = ["AI", "Developer tools"]

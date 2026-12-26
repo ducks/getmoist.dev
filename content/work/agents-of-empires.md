@@ -1,6 +1,8 @@
 +++
 title = "Agents of Empires"
 description = "Competitive infrastructure-agent evaluation."
+path = "software/agents-of-empires"
+aliases = ["work/agents-of-empires/"]
 weight = 36
 [taxonomies]
 tags = ["Research"]

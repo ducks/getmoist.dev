@@ -1,6 +1,8 @@
 +++
 title = "Model Fingerprint"
 description = "Reproducible observations of model API behavior."
+path = "software/model-fingerprint"
+aliases = ["work/model-fingerprint/"]
 weight = 34
 [taxonomies]
 tags = ["Research"]
