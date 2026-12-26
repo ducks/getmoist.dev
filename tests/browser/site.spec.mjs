@@ -172,7 +172,7 @@ test("research evidence and conceptual relationships are reachable", async ({
   ).toHaveAttribute("href", /github.com\/ducks\/roi/);
 });
 
-for (const width of [320, 390, 768, 1024, 1254, 1440, 720]) {
+for (const width of [320, 390, 768, 1024, 1254, 1440, 1920, 2560, 720]) {
   test(`illustrated homepage at ${width}px`, async ({ browser, baseURL }) => {
     const context = await browser.newContext({
       baseURL,
@@ -190,7 +190,7 @@ for (const width of [320, 390, 768, 1024, 1254, 1440, 720]) {
       if (m.type() === "error") errors.push(m.text());
     });
     page.on("request", (r) => {
-      if (/\/wave(-small)?\.webp$/.test(r.url()))
+      if (/\/wave(-wide)?(-small)?\.webp$/.test(r.url()))
         waves.push(new URL(r.url()).pathname);
     });
     page.on("response", (r) => {
@@ -199,10 +199,13 @@ for (const width of [320, 390, 768, 1024, 1254, 1440, 720]) {
     await page.goto("/");
     await page.evaluate(() => document.fonts.ready);
     expect(waves).toEqual([
-      width <= 1024 && width !== 720
-        ? "/assets/wave-small.webp"
-        : "/assets/wave.webp",
+      width === 320 ? "/assets/wave-wide-small.webp" : "/assets/wave-wide.webp",
     ]);
+    await expect(page.locator(".hero + #divisions")).toHaveCSS(
+      "border-top-width",
+      "0px",
+    );
+    await expect(page.locator(".hero")).toHaveCSS("width", width + "px");
     const links = (locator) =>
       page
         .locator(locator)

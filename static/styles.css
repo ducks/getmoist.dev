@@ -1088,23 +1088,28 @@ html {
   color: var(--ivory);
   position: relative;
   isolation: isolate;
-  max-width: 1500px;
-  margin: auto;
+  overflow: hidden;
   --blue: var(--sky);
 }
 .hero-art {
   position: absolute;
-  right: 0;
-  bottom: 0;
   z-index: -1;
-  width: 67%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center top;
-  mask-image: linear-gradient(90deg, transparent, black 27%);
+  bottom: 0;
+  left: calc(50% + min(26vw, 405px));
+  transform: translateX(-50%);
+  width: min(114%, 1800px);
+  max-width: none;
+  height: auto;
+  mask-image: linear-gradient(
+    90deg,
+    transparent 23%,
+    black 39%,
+    black 83%,
+    transparent
+  );
 }
 .hero-inner {
-  padding-block: calc(3.95 * var(--unit)) calc(4.55 * var(--unit));
+  padding-block: clamp(36px, 5vw, 80px);
 }
 .hero h1 {
   font-size: calc(10.36 * var(--unit));
@@ -1149,9 +1154,11 @@ html {
   text-underline-offset: 0.32em;
   text-decoration-thickness: 1px;
 }
-#divisions,
 #selected-work {
   border-top: 1px solid var(--line);
+}
+#divisions,
+#selected-work {
   padding-bottom: calc(2.55 * var(--unit));
 }
 .index-label,
@@ -1256,13 +1263,6 @@ html {
   border-top: 1px solid var(--line);
 }
 @media (max-width: 960px) {
-  .hero-art {
-    width: 62%;
-    mask-image: linear-gradient(90deg, transparent 4%, black 42%);
-  }
-  .hero-inner {
-    padding-block: 44px;
-  }
   .division-grid p {
     font-size: 1.7vw;
   }
@@ -1271,16 +1271,30 @@ html {
     gap: 1rem;
   }
 }
-@media (max-width: 720px) {
+@media (max-width: 52rem) {
+  .hero-art {
+    display: block;
+    position: static;
+    transform: none;
+    width: 150%;
+    margin-left: -25%;
+    mask-image: none;
+  }
   .hero-inner {
-    padding: clamp(30px, 7vw, 48px) 0 12px;
+    padding-bottom: 0;
   }
   .hero h1 {
     font-size: 17vw;
+  }
+  .intro {
+    max-width: 100%;
+  }
+}
+@media (max-width: 720px) {
+  .hero h1 {
     margin-bottom: 0.3em;
   }
   .intro {
-    max-width: 43ch;
     font-size: clamp(16px, 3.6vw, 20px);
     margin-bottom: 1.1em;
   }
@@ -1290,13 +1304,6 @@ html {
   }
   .hero-links a:first-child {
     padding: 0.8em 0.65em;
-  }
-  .hero-art {
-    position: static;
-    width: 100%;
-    height: auto;
-    mask-image: none;
-    display: block;
   }
   .division-grid {
     grid-template-columns: 1fr;
