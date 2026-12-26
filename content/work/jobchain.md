@@ -1,6 +1,8 @@
 +++
 title = "Jobchain"
 description = "Verifiable employment credentials."
+path = "software/jobchain"
+aliases = ["work/jobchain/"]
 weight = 45
 [taxonomies]
 tags = ["Experiments"]

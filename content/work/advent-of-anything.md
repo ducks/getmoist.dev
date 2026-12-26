@@ -1,6 +1,8 @@
 +++
 title = "Advent of Anything"
 description = "Composable Web Components for progressive content reveals."
+path = "software/advent-of-anything"
+aliases = ["work/advent-of-anything/"]
 weight = 29
 [taxonomies]
 tags = ["Applications"]

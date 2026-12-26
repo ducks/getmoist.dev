@@ -1,6 +1,8 @@
 +++
 title = "Steno"
 description = "Inspect the statistical texture of your writing."
+path = "software/steno"
+aliases = ["work/steno/"]
 weight = 28
 [taxonomies]
 tags = ["Applications"]

@@ -1,6 +1,8 @@
 +++
 title = "Tongs"
 description = "A pull request CLI designed for agent workflows."
+path = "software/tongs"
+aliases = ["work/tongs/"]
 weight = 15
 [taxonomies]
 tags = ["AI", "Developer tools"]

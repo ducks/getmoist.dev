@@ -1,6 +1,8 @@
 +++
 title = "Drift"
 description = "Find drift between repository configuration and reality."
+path = "software/drift"
+aliases = ["work/drift/"]
 weight = 22
 [taxonomies]
 tags = ["Developer tools", "Infrastructure"]

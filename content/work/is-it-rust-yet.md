@@ -1,6 +1,8 @@
 +++
 title = "Is It Rust Yet?"
 description = "An evidence-led observatory of Rust migrations."
+path = "software/is-it-rust-yet"
+aliases = ["work/is-it-rust-yet/"]
 weight = 32
 [taxonomies]
 tags = ["Research"]

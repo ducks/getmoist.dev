@@ -1,6 +1,8 @@
 +++
 title = "Tuishot"
 description = "Reproducible SVG snapshots for Ratatui interfaces."
+path = "software/tuishot"
+aliases = ["work/tuishot/"]
 weight = 19
 [taxonomies]
 tags = ["Developer tools", "Infrastructure"]

@@ -1,6 +1,8 @@
 +++
 title = "Glow"
 description = "Give agent activity a physical presence on your desk."
+path = "software/glow"
+aliases = ["work/glow/"]
 weight = 43
 [taxonomies]
 tags = ["Experiments"]

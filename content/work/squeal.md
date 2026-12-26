@@ -1,6 +1,8 @@
 +++
 title = "Squeal"
 description = "An independent relational database in Rust."
+path = "software/squeal"
+aliases = ["work/squeal/"]
 weight = 37
 [taxonomies]
 tags = ["Experiments"]

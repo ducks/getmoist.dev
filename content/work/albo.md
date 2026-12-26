@@ -1,6 +1,8 @@
 +++
 title = "Albo"
 description = "A self-hostable directory of skilled people."
+path = "software/albo"
+aliases = ["work/albo/"]
 weight = 48
 [taxonomies]
 tags = ["Experiments"]

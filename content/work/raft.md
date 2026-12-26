@@ -1,6 +1,8 @@
 +++
 title = "Raft"
 description = "A knowledge graph grown from notes, repositories and Git history."
+path = "software/raft"
+aliases = ["work/raft/"]
 weight = 9
 [taxonomies]
 tags = ["AI", "Developer tools"]

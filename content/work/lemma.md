@@ -1,6 +1,8 @@
 +++
 title = "Lemma"
 description = "Compile language data into study materials."
+path = "software/lemma"
+aliases = ["work/lemma/"]
 weight = 26
 [taxonomies]
 tags = ["Applications"]

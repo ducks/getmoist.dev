@@ -9,6 +9,9 @@
   }
   if (choice !== "dark" && choice !== "light") choice = null;
   const root = document.documentElement;
+  const colors = root.classList.contains("home")
+    ? { dark: "#001b28", light: "#fff9ec" }
+    : { dark: "#0b1f33", light: "#f8f6f2" };
   function apply(theme) {
     root.dataset.theme = theme;
     const button = document.querySelector(".theme-toggle");
@@ -22,7 +25,7 @@
     }
     document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute("content", theme === "dark" ? "#0b1f33" : "#f8f6f2");
+      ?.setAttribute("content", colors[theme]);
   }
   apply(choice || "dark");
   document.addEventListener("DOMContentLoaded", () => {

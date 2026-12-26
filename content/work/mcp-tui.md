@@ -1,6 +1,8 @@
 +++
 title = "MCP-TUI"
 description = "Browse MCP tools through a terminal interface."
+path = "software/mcp-tui"
+aliases = ["work/mcp-tui/"]
 weight = 13
 [taxonomies]
 tags = ["AI", "Developer tools"]

@@ -1,6 +1,8 @@
 +++
 title = "Why"
 description = "Trace the context behind unfamiliar code."
+path = "software/why"
+aliases = ["work/why/"]
 weight = 23
 [taxonomies]
 tags = ["Developer tools", "Infrastructure"]

@@ -1,6 +1,8 @@
 +++
 title = "Commons"
 description = "What if a community platform were a Linux desktop environment?"
+path = "software/commons"
+aliases = ["work/commons/"]
 weight = 40
 [taxonomies]
 tags = ["Experiments"]

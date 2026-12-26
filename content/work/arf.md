@@ -1,6 +1,8 @@
 +++
 title = "ARF"
 description = "Versioned specifications and roadmaps for humans and agents."
+path = "software/arf"
+aliases = ["work/arf/"]
 weight = 7
 [taxonomies]
 tags = ["AI", "Developer tools", "Specifications"]

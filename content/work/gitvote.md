@@ -1,6 +1,8 @@
 +++
 title = "Gitvote"
 description = "Signed, reproducible public votes carried through Git."
+path = "software/gitvote"
+aliases = ["work/gitvote/"]
 weight = 44
 [taxonomies]
 tags = ["Experiments"]

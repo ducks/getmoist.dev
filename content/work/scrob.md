@@ -1,6 +1,8 @@
 +++
 title = "Scrob"
 description = "Own your music listening history."
+path = "software/scrob"
+aliases = ["work/scrob/"]
 weight = 25
 [taxonomies]
 tags = ["Applications"]

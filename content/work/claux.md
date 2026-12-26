@@ -1,6 +1,8 @@
 +++
 title = "Claux"
 description = "A multi-provider terminal agent harness."
+path = "software/claux"
+aliases = ["work/claux/"]
 weight = 1
 [taxonomies]
 tags = ["AI", "Developer tools"]

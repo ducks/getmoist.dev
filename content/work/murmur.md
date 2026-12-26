@@ -1,6 +1,8 @@
 +++
 title = "Murmur"
 description = "Autonomous model research and synthetic experiments."
+path = "software/murmur"
+aliases = ["work/murmur/"]
 weight = 35
 [taxonomies]
 tags = ["Research"]

@@ -1,6 +1,8 @@
 +++
 title = "Rewrite in Rust"
 description = "An evidence-driven workflow for Rust migrations."
+path = "software/rewrite-in-rust"
+aliases = ["work/rewrite-in-rust/"]
 weight = 18
 [taxonomies]
 tags = ["Developer tools", "Infrastructure"]

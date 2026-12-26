@@ -1,6 +1,8 @@
 +++
 title = "Node Postgres Exporter"
 description = "Configurable PostgreSQL metrics for Prometheus."
+path = "software/node-postgres-exporter"
+aliases = ["work/node-postgres-exporter/"]
 weight = 24
 [taxonomies]
 tags = ["Developer tools", "Infrastructure"]

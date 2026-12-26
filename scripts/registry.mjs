@@ -44,7 +44,7 @@ export function renderProject(p, index) {
             .join(", ") +
           " }"
         : JSON.stringify(value);
-  return `+++\ntitle = ${toml(p.name)}\ndescription = ${toml(p.description)}\nweight = ${index + 1}\n[taxonomies]\ntags = ${toml(tags)}\n[extra]\n${Object.entries(
+  return `+++\ntitle = ${toml(p.name)}\ndescription = ${toml(p.description)}\npath = "software/${p.slug}"\naliases = ["work/${p.slug}/"]\nweight = ${index + 1}\n[taxonomies]\ntags = ${toml(tags)}\n[extra]\n${Object.entries(
     extra,
   )
     .map(([k, v]) => `${k} = ${toml(v)}`)

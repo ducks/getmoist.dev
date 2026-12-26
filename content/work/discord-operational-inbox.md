@@ -1,6 +1,8 @@
 +++
 title = "Discord Operational Inbox"
 description = "Turn authorized conversations into persistent work items."
+path = "software/discord-operational-inbox"
+aliases = ["work/discord-operational-inbox/"]
 weight = 31
 [taxonomies]
 tags = ["Applications"]

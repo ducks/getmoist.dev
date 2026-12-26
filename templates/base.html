@@ -7,10 +7,10 @@
 {% elif section and section.path != "/" %}
 {% set meta_title = section.title ~ " - Moist" %}{% set meta_description = section.description | default(value=config.description) %}{% set canonical = section.permalink %}
 {% else %}
-{% set meta_title = config.title %}{% set meta_description = config.description %}{% set canonical = config.base_url ~ "/" %}
+{% set meta_title = config.title %}{% if section %}{% set meta_description = section.description %}{% else %}{% set meta_description = config.description %}{% endif %}{% set canonical = config.base_url ~ "/" %}
 {% endif %}
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="dark"{% if section and section.path == "/" %} class="home"{% endif %}>
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />

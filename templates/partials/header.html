@@ -1,6 +1,12 @@
 <header class="header wrap">
 <a class="wordmark" href="/" aria-label="Moist home">moist<span>.</span><svg class="brand-drop" viewBox="0 0 40 48" width="22" height="27" aria-hidden="true"><path fill="currentColor" d="M20 2C17 10 5 22 5 30a15 15 0 0 0 30 0C35 22 23 10 20 2Z" /><path class="drop-glint" d="M12 32a8 8 0 0 0 8 8" fill="none" stroke-width="2.5" stroke-linecap="round" /></svg></a>
 <div class="header-actions"><nav aria-label="Main navigation">
-{% for item in ["software", "research", "labs", "flounders", "about"] %}<a href="/{{ item }}/" {% if current_path == "/" ~ item ~ "/" %}aria-current="page"{% endif %}>{{ item | capitalize }}</a>{% endfor %}
-</nav><button class="theme-toggle" type="button" aria-label="Use light theme" aria-pressed="true" hidden><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4 8.2 8.2 0 1 0 20 14.2Z" fill="none" stroke="currentColor" stroke-width="1.6" /></svg></button></div>
+{% for division in config.extra.divisions %}
+{% set prefix_length = division.url | length %}
+<a href="{{ division.url }}"{% if current_path == division.url %} aria-current="page"{% elif (current_path and current_path[:prefix_length] == division.url) or (division.url == "/software/" and (taxonomy or term)) %} aria-current="location"{% endif %}>{{ division.name }}{% if "https://" in division.url %} <span aria-hidden="true">↗</span>{% endif %}</a>
+{% endfor %}
+{% for item in ["flounders", "about"] %}<a href="/{{ item }}/" {% if current_path == "/" ~ item ~ "/" %}aria-current="page"{% endif %}>{{ item | capitalize }}</a>{% endfor %}
+</nav><button class="theme-toggle" type="button" aria-label="Use light theme" aria-pressed="true" hidden><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+<g class="sun" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="5" /><path d="M12 0v4m0 16v4M0 12h4m16 0h4M3.5 3.5l3 3m11 11 3 3M3.5 20.5l3-3m11-11 3-3" /></g>
+<path class="moon" d="M20 14.2A8.2 8.2 0 0 1 9.8 4 8.2 8.2 0 1 0 20 14.2Z" fill="none" stroke="currentColor" stroke-width="1.6" /></svg></button></div>
 </header>

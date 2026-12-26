@@ -1,6 +1,8 @@
 +++
 title = "Vimdeck"
 description = "Markdown presentations inside Neovim."
+path = "software/vimdeck"
+aliases = ["work/vimdeck/"]
 weight = 30
 [taxonomies]
 tags = ["Applications"]
