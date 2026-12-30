@@ -18,6 +18,7 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - uses: cachix/install-nix-action@v31
       - run: nix develop --command make release-prep
+      - run: nix develop --command make analytics-test
       - uses: actions/upload-artifact@v4
         if: always()
         with:

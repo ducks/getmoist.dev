@@ -1,0 +1,13 @@
+{
+  "getmoist.dev": ["getmoist.dev", "dist"],
+  "research.getmoist.dev": ["moist-research", "public"],
+  "dryrun.getmoist.dev": ["dry-run", "public"],
+  "freenet.getmoist.dev": ["freenet", "dist"],
+  "scrapyard.getmoist.dev": ["scrapyard-site", "."],
+  "berth.getmoist.dev": ["berth", "site/dist"],
+  "bpm.getmoist.dev": ["bpm", "gh-pages"],
+  "majakka.getmoist.dev": ["majakka", "dist/site-public"],
+  "tributary.getmoist.dev": ["tributary", "dist/site"],
+  "everyware.getmoist.dev": ["everyware", "result-site/public"],
+  "yhteys.getmoist.dev": ["yhteys", "dist/site"]
+}

@@ -4,7 +4,7 @@ Independent software, experimental AI, and secondhand supercomputing. Based in P
 
 Zola serves semantic HTML with local typography, dark and light themes
 (dark by default), editorial project rows and a persistent theme toggle.
-No runtime dependencies, tracking, remote fonts or live GitHub API requests.
+Production Pages adds [optional GPD analytics](docs/analytics.md). Local builds remain untracked. Fonts are local and no live GitHub API requests are required.
 
 ## Architecture and content
 

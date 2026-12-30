@@ -8,7 +8,7 @@
     in {
       devShells = each (system:
         let pkgs = import nixpkgs { inherit system; };
-        in { default = pkgs.mkShell { packages = [ pkgs.zola pkgs.nodejs_24 pkgs.gnumake pkgs.git ]; }; });
+        in { default = pkgs.mkShell { packages = [ pkgs.zola pkgs.nodejs_24 pkgs.gnumake pkgs.git pkgs.python3 pkgs.curl pkgs.coreutils ]; }; });
       packages = each (system:
         let pkgs = import nixpkgs { inherit system; };
         in { default = pkgs.stdenvNoCC.mkDerivation {

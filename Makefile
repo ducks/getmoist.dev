@@ -27,3 +27,13 @@ registry: ## Regenerate project pages from the editorial registry
 	node scripts/registry.mjs
 links: build ## Validate public external links (network required)
 	node scripts/check-links.mjs
+
+.PHONY: analytics-audit analytics-check analytics-test
+analytics-audit: ## Check all live homepages and client hashes without sending hits
+	node scripts/analytics/audit.mjs
+analytics-test: ## Test pinned GPD and GoatCounter clients with intercepted requests
+	sh scripts/analytics/fixtures.sh
+	node scripts/analytics/browser.mjs
+	node --test scripts/analytics/report.test.mjs
+analytics-check: analytics-test analytics-audit ## Run regression tests and production audit
+	node scripts/analytics/deployed.mjs
