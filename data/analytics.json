@@ -1,6 +1,7 @@
 {
   "getmoist.dev": ["getmoist.dev", "dist"],
   "claux.getmoist.dev": ["claux", "site/public"],
+  "cli-anything.getmoist.dev": ["cli-anything", "target/site"],
   "research.getmoist.dev": ["moist-research", "public"],
   "dryrun.getmoist.dev": ["dry-run", "public"],
   "freenet.getmoist.dev": ["freenet", "dist"],
